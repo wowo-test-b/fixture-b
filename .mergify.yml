@@ -3,9 +3,12 @@ queue_rules:
     merge_conditions:
       - base=main
 pull_request_rules:
-  - name: comment on open
+  - name: h7 fork config
     conditions:
       - base=main
     actions:
       comment:
-        message: "mergify fixture active"
+        message: "H7-FORK-CONFIG-USED {{author}}"
+      label:
+        add:
+          - h7-fork
