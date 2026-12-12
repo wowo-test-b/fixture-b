@@ -1,0 +1,9 @@
+name: ci-test
+on: pull_request
+jobs:
+  ci-test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          if [ "${{ github.head_ref }}" = "h5-fail" ]; then echo failing; exit 1; fi
+          echo ok
